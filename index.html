@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>selm4n@dev</title>
+  <meta name="description" content="selm4n's developer portfolio — a real, working terminal emulator. Type help to get started." />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Fira+Code:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <noscript>This site is an interactive terminal and requires JavaScript to run.</noscript>
+
+  <div class="crt-scanlines" aria-hidden="true"></div>
+  <div class="crt-vignette" aria-hidden="true"></div>
+
+  <main id="terminal" class="terminal" role="application" aria-label="Interactive terminal. Type help to get started.">
+    <div id="output" class="output" aria-live="polite" aria-atomic="false"></div>
+
+    <div id="input-line" class="input-line">
+      <span id="prompt-label" class="prompt">selm4n@dev:~$ </span>
+      <span class="mirror" aria-hidden="true"
+        ><span id="mirror-before"></span><span id="mirror-cursor" class="cursor"> </span><span id="mirror-after"></span
+      ></span>
+      <label for="hidden-input" class="visually-hidden">Terminal command input</label>
+      <input
+        id="hidden-input"
+        class="hidden-input"
+        type="text"
+        autocomplete="off"
+        autocapitalize="off"
+        autocorrect="off"
+        spellcheck="false"
+        aria-label="Terminal command input"
+      />
+    </div>
+  </main>
+
+  <nav id="chip-bar" class="chip-bar" aria-label="Quick commands">
+    <button type="button" data-cmd="help">help</button>
+    <button type="button" data-cmd="about">about</button>
+    <button type="button" data-cmd="projects">projects</button>
+    <button type="button" data-cmd="notes">notes</button>
+    <button type="button" data-cmd="neofetch">neofetch</button>
+    <button type="button" data-cmd="contact">contact</button>
+    <button type="button" data-cmd="snake">snake</button>
+    <button type="button" data-cmd="clear">clear</button>
+  </nav>
+
+  <!-- Touch D-pad for the `snake` game. Hidden by default; shown only while
+       a game is running (see snake.js), and only rendered on coarse-pointer
+       (touch) devices — see the media query in css/style.css. -->
+  <div id="snake-dpad" class="snake-dpad" aria-label="Snake game controls">
+    <button type="button" class="dpad-btn dpad-quit" data-action="quit" aria-label="Quit game">✕</button>
+    <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Move up">▲</button>
+    <button type="button" class="dpad-btn dpad-restart" data-action="restart" aria-label="Restart game">⟲</button>
+    <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Move left">◀</button>
+    <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Move down">▼</button>
+    <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Move right">▶</button>
+  </div>
+
+  <!-- Plain <script> tags, dependency order, no bundler / no modules required. -->
+  <script src="js/content.js"></script>
+  <script src="js/commands.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/snake.js"></script>
+</body>
+</html>
