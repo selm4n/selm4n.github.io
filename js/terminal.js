@@ -191,6 +191,22 @@ function dispatch(rawLine) {
     return;
   }
   if (result == null) return;
+
+  // Some commands (notes, cat) are async — they return a Promise rather
+  // than a string/Node. Strings and DOM Nodes never have a `.then`, so this
+  // check safely distinguishes a thenable from a normal synchronous result.
+  if (typeof result.then === "function") {
+    result.then(
+      (resolved) => {
+        if (resolved != null) printBlock(resolved);
+      },
+      (err) => {
+        printBlock(`error: ${err.message}`, "error");
+      }
+    );
+    return;
+  }
+
   printBlock(result);
 }
 
@@ -320,7 +336,7 @@ function handleTabCompletion() {
     mode = "arg";
     prefix = (endsWithSpace ? "" : parts[parts.length - 1]).toLowerCase();
     if (cmd === "cat") {
-      candidates = [...content.projects.map((p) => p.slug), ...content.notes.map((n) => n.slug), "about"];
+      candidates = [...content.projects.map((p) => p.slug), ...getNoteSlugsForCompletion(), "about"];
     } else if (cmd === "ls") {
       candidates = ["~/projects", "~/notes"];
     } else {

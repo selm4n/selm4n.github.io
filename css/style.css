@@ -90,6 +90,30 @@ noscript {
   font-family: var(--font-mono);
 }
 
+.noscript-fallback {
+  max-width: 60ch;
+}
+
+.noscript-fallback h1 {
+  color: var(--accent-cyan);
+  font-size: 1.3em;
+  margin: 0 0 0.3rem;
+}
+
+.noscript-fallback p {
+  color: var(--fg-dim);
+  margin: 0 0 0.75rem;
+}
+
+.noscript-fallback ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.noscript-fallback li {
+  margin: 0.2rem 0;
+}
+
 /* ===================================================================
    CRT flourishes — faint, always subordinate to readability, and
    fully disabled under prefers-reduced-motion.
@@ -320,6 +344,70 @@ noscript {
   word-break: break-all;
 }
 
+/* markdown-rendered note bodies (see js/markdown.js) */
+
+.markdown-body {
+  max-width: 70ch;
+}
+
+.markdown-body .md-heading {
+  color: var(--accent-cyan);
+  margin: 1rem 0 0.4rem;
+  font-size: 1em;
+  font-weight: 700;
+}
+
+.markdown-body h2.md-heading {
+  font-size: 1.05em;
+}
+
+.markdown-body strong {
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.markdown-body em {
+  font-style: italic;
+  color: var(--fg-dim);
+}
+
+.md-p {
+  margin: 0 0 0.75rem;
+  white-space: pre-wrap;
+}
+
+.md-list {
+  margin: 0 0 0.75rem;
+  padding-left: 1.4rem;
+}
+
+.md-list li {
+  margin: 0.2rem 0;
+}
+
+.md-pre {
+  margin: 0 0 0.85rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--bg-raised);
+  border: 1px solid rgba(77, 163, 255, 0.15);
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.md-code-block {
+  color: var(--fg);
+  font-family: var(--font-mono);
+  white-space: pre;
+}
+
+.md-code {
+  background: var(--bg-raised);
+  color: var(--accent-cyan);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+}
+
 /* ls */
 
 .ls-root {
@@ -449,6 +537,11 @@ noscript {
 
 .snake-hint {
   color: var(--fg-dim);
+}
+
+.snake-record {
+  color: var(--accent-amber);
+  margin-top: 0.15rem;
 }
 
 .snake-field {

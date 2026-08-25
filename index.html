@@ -3,8 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>selm4n@dev</title>
-  <meta name="description" content="selm4n's developer portfolio — a real, working terminal emulator. Type help to get started." />
+  <title>selm4n — Selman | developer</title>
+  <meta
+    name="description"
+    content="Selman (selm4n) — Toronto-based software builder, co-founder of Beaver Byte. An interactive terminal portfolio with real commands, projects, notes, and a hidden Snake game."
+  />
+  <link rel="canonical" href="https://selm4n.dev" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://selm4n.dev" />
+  <meta property="og:title" content="selm4n — Selman | developer" />
+  <meta
+    property="og:description"
+    content="Selman (selm4n) — Toronto-based software builder, co-founder of Beaver Byte. An interactive terminal portfolio with real commands, projects, notes, and a hidden Snake game."
+  />
+  <meta property="og:image" content="https://selm4n.dev/og-image.png" />
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="selm4n — Selman | developer" />
+  <meta
+    name="twitter:description"
+    content="Selman (selm4n) — Toronto-based software builder, co-founder of Beaver Byte. An interactive terminal portfolio with real commands, projects, notes, and a hidden Snake game."
+  />
+  <meta name="twitter:image" content="https://selm4n.dev/og-image.png" />
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
@@ -16,9 +39,40 @@
   />
 
   <link rel="stylesheet" href="css/style.css" />
+
+  <!-- JSON-LD: keep sameAs in sync with content.js's profile.github/twitter/instagram -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Selman",
+      "alternateName": "selm4n",
+      "url": "https://selm4n.dev",
+      "sameAs": [
+        "https://github.com/selm4n",
+        "https://x.com/selmantxt",
+        "https://www.instagram.com/selmanbytes/"
+      ]
+    }
+  </script>
 </head>
 <body>
-  <noscript>This site is an interactive terminal and requires JavaScript to run.</noscript>
+  <noscript>
+    <div class="noscript-fallback">
+      <h1>Selman (selm4n)</h1>
+      <p>Toronto-based software builder — co-founder @ Beaver Byte.</p>
+      <p>
+        This site is normally an interactive terminal, but it needs JavaScript to run. Here's the short version —
+        find me at:
+      </p>
+      <ul>
+        <li><a href="https://github.com/selm4n">GitHub</a></li>
+        <li><a href="mailto:selm4n@proton.me">Email</a></li>
+        <li><a href="https://x.com/selmantxt">X</a></li>
+        <li><a href="https://www.instagram.com/selmanbytes/">Instagram</a></li>
+      </ul>
+    </div>
+  </noscript>
 
   <div class="crt-scanlines" aria-hidden="true"></div>
   <div class="crt-vignette" aria-hidden="true"></div>
@@ -70,6 +124,7 @@
 
   <!-- Plain <script> tags, dependency order, no bundler / no modules required. -->
   <script src="js/content.js"></script>
+  <script src="js/markdown.js"></script>
   <script src="js/commands.js"></script>
   <script src="js/terminal.js"></script>
   <script src="js/snake.js"></script>

@@ -42,18 +42,26 @@ That's it — no HTML or other JS files need to change. It'll show up in
 
 ## Adding a note
 
-Same idea, in the `notes` array:
+Notes are individual Markdown files, not entries in content.js:
 
-```js
-{
-  slug: "my-note",
-  title: "A title for the note",
-  date: "2026-08-01",
-  body: `First paragraph.
+1. Drop a `.md` file in `notes/`, e.g. `notes/my-note.md`. The first line must
+   be a `# Heading` — that's the note's title. Everything after it is the
+   body, rendered as Markdown (headings, paragraphs, lists, links, inline
+   code, fenced code blocks, and **bold**/*italic* are all supported — see
+   `js/markdown.js`).
+2. Add one entry to `notes/index.json`:
+   ```json
+   { "slug": "my-note", "title": "A title for the note", "date": "2026-08-01", "file": "my-note.md" }
+   ```
 
-Second paragraph, separated by a blank line.`,
-}
-```
+That's it. `notes` / `ls ~/notes` lists it (newest `date` first); `cat my-note`
+fetches and renders it.
+
+Because this uses `fetch()`, the site must be served over http(s) — it
+already is, both locally (`python3 -m http.server`, see above) and on
+GitHub Pages. Opening `index.html` directly as a `file://` URL will make
+`notes` and `cat <note-slug>` fail with a clean error line instead of
+silently breaking.
 
 ## How the command registry works
 
@@ -103,15 +111,44 @@ so normal command input is fully suspended until the player quits (ESC or
 `q`) — at which point it re-enables the input, refocuses it, and prints a
 final-score line. See the comment at the top of `js/snake.js` for details.
 
+## Changing the favicon
+
+The favicon is `favicon.svg` at the repo root, referenced from `index.html`'s
+`<head>` via `<link rel="icon" type="image/svg+xml" href="favicon.svg">`. To
+replace it, just overwrite `favicon.svg` with your own square SVG artwork —
+nothing else needs to change. (If you'd rather use a raster image instead of
+SVG, save it as e.g. `favicon.png` and update the `href` and `type` on that
+same `<link>` tag.)
+
+## SEO
+
+`index.html`'s `<head>` carries a descriptive `<title>`, a meta description,
+Open Graph + Twitter card tags (pointing at `og-image.png`, a generated
+1200×630 social preview at the repo root), and a JSON-LD `Person` block. The
+`sameAs` URLs in that JSON-LD block are static and should be kept in sync by
+hand if `js/content.js`'s `profile.github` / `profile.twitter` /
+`profile.instagram` ever change. `robots.txt` and `sitemap.xml` (both at the
+repo root) point crawlers at `https://selm4n.dev/`. Since the terminal itself
+is rendered by JS, `<body>` also has a `<noscript>` block with a short
+plain-text version of who this is and how to reach them, for crawlers and
+no-JS visitors.
+
 ## File structure
 
 ```
-index.html          structure + boot markup + snake D-pad markup
-css/style.css        theme (CSS custom properties), layout, CRT effects, mobile chips
-js/content.js         ALL editable copy — profile, about, projects, notes
-js/commands.js        command registry — behavior for every command
-js/terminal.js         engine — input handling, history, tab-complete, boot sequence
-js/snake.js             the `snake` command's game engine
-CNAME                  selm4n.dev
-.nojekyll               disables Jekyll processing on GitHub Pages
+index.html          structure + boot markup + snake D-pad markup + SEO/meta tags + noscript fallback
+css/style.css         theme (CSS custom properties), layout, CRT effects, mobile chips
+js/content.js          profile, about, and project copy (notes are NOT here — see notes/)
+js/markdown.js          small dependency-free Markdown -> DOM renderer, used to render notes
+js/commands.js          command registry — behavior for every command
+js/terminal.js           engine — input handling, history, tab-complete, boot sequence
+js/snake.js               the `snake` command's game engine
+notes/index.json           slug/title/date/file listing for every note
+notes/*.md                  one Markdown file per note (first `# Heading` line is the title)
+favicon.svg                the site's favicon — overwrite this file to change it
+og-image.png                1200×630 social preview image (Open Graph / Twitter card)
+robots.txt                   allows all crawlers, points at sitemap.xml
+sitemap.xml                   lists https://selm4n.dev/
+CNAME                          selm4n.dev
+.nojekyll                       disables Jekyll processing on GitHub Pages
 ```

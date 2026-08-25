@@ -1,9 +1,13 @@
 /**
- * content.js — ALL editable site content lives here.
+ * content.js — profile, about, and project copy lives here.
  *
- * Nothing outside this file should contain copy. To add a project or a note,
- * append one object to the relevant array below — no HTML, no other JS files
- * need to change. Listings are sorted by `date` (newest first) automatically.
+ * To add a project, append one object to the `projects` array below — no
+ * HTML, no other JS files need to change. Listings are sorted by `date`
+ * (newest first) automatically.
+ *
+ * Notes are NOT here — they live as individual Markdown files in notes/,
+ * indexed by notes/index.json. To add a note, drop a .md file in notes/ and
+ * add one entry to index.json. See README.md → "Adding a note".
  */
 
 const content = {
@@ -26,7 +30,7 @@ const content = {
   // about — multi-paragraph prose, printed by `about` / `cat about`
   // Separate paragraphs with a blank line (\n\n).
   // ─────────────────────────────────────────────────────────────────
-  about: `I was born in Turkey on July 15th, 1992 — which the terminal will happily convert into an exact, slightly alarming number of days if you run \`neofetch\`.
+  about: `I've been on this planet for {{DAYS_ALIVE}} days now — the terminal keeps a running count, live, updated every time you load this page.
 
 My first machine was a Celeron 400 desktop with an 8MB graphics card, and I put it through everything. I finished Doom 2 more times than I can count before I was twelve. Around eleven I built my first blog — I'm fairly sure it was Macromedia Dreamweaver, back when "building a website" meant dragging tables around until they behaved. One of my stranger childhood rituals was popping the ball out of the mouse and cleaning it until it rolled like new. I'll also quietly claim to have been one of the finest FIFA 98 players who insisted on using a mouse.
 
@@ -75,22 +79,7 @@ Away from the keyboard I play chess and photograph birds. In 2023 my partner Öm
     },
   ],
 
-  // ─────────────────────────────────────────────────────────────────
-  // notes — shown by `notes` / `ls ~/notes`, opened with `cat <slug>`
-  // body supports \n\n for paragraph breaks, same as `about`.
-  // ─────────────────────────────────────────────────────────────────
-  notes: [
-    {
-      slug: "field-notes-on-it",
-      title: "Field Notes on IT",
-      date: "2026-01-01",
-      body: `For a few years now I've kept a running set of notes on IT — written while learning, breaking things, fixing them again, and slowly working out how systems actually talk to each other.
-
-They aren't tutorials. They're field notes: observations made in the middle of doing the work. Some go deep, some stay deliberately simple, and there's no "start here" — topics show up in the order real life threw them at me.
-
-Networking, Linux, Docker, Kubernetes, the cloud, and the small practical workflows in between. Mostly it's the explanation I wish I'd had when none of it made sense yet.
-
-The full collection lives on GitHub: https://github.com/selm4n/Field-Notes-on-IT`,
-    },
-  ],
+  // Notes are NOT listed here anymore — each note is its own Markdown file
+  // in notes/, indexed by notes/index.json. See js/commands.js (loadNotesIndex,
+  // the `notes` and `cat` commands) for how they're fetched and rendered.
 };

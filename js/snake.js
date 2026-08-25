@@ -168,8 +168,14 @@ function buildSnakeScreen() {
   const status = el("div", { class: "snake-status" });
   snakeMessageEl = el("div", { class: "snake-message" }, "Score: 0");
   snakeHintEl = el("div", { class: "snake-hint" }, "Arrow keys to move · ESC or Q to quit.");
+  const recordEl = el(
+    "div",
+    { class: "snake-record" },
+    "Selman's record: 22 — beat it and let me know, I'll congratulate you :)"
+  );
   status.appendChild(snakeMessageEl);
   status.appendChild(snakeHintEl);
+  status.appendChild(recordEl);
 
   snakeFieldEl = el("pre", { class: "snake-field" });
 
