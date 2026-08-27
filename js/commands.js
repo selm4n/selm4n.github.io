@@ -68,26 +68,40 @@ function buildLsRootNode() {
   return wrapper;
 }
 
-// `cat <project>` no longer prints a full detail block — it's a shortcut
-// that jumps straight to the live site. If there's no live site yet (WIP
-// projects), it just says so.
-function buildProjectOpenNode(project) {
-  if (!project.live) {
-    return `${project.title} — work in progress, no live site yet.`;
-  }
-
-  const wrapper = el("div", { class: "cat-open-line" });
-  wrapper.appendChild(document.createTextNode(`Opening ${project.title} → `));
+// `cat <project>` prints a full detail block: title, one-liner, description,
+// a "Built with:" stack list, and then either a live-site link (clicked by
+// the visitor — never auto-opened) or a "Status:" line for projects that
+// aren't live yet. No project ever shows a repo link — none of them are
+// public.
+function buildProjectDetailNode(project) {
+  const wrapper = el("div", { class: "cat-block" });
+  wrapper.appendChild(el("div", { class: "cat-title" }, project.title));
+  wrapper.appendChild(el("div", { class: "cat-rule" }, "─".repeat(Math.max(20, project.title.length + 12))));
+  wrapper.appendChild(el("div", { class: "cat-oneliner" }, project.oneLiner));
+  wrapper.appendChild(el("div", { class: "cat-spacer" }));
+  wrapper.appendChild(el("div", { class: "cat-description" }, project.description));
+  wrapper.appendChild(el("div", { class: "cat-spacer" }));
   wrapper.appendChild(
-    el("a", { href: project.live, target: "_blank", rel: "noopener noreferrer", class: "cat-link" }, project.live)
+    el("div", { class: "cat-row" }, [
+      el("span", { class: "cat-label" }, "Built with:"),
+      document.createTextNode(project.stack.join(", ")),
+    ])
   );
-
-  // Best-effort auto-open in a new tab. Browsers may block this if it's not
-  // considered a direct result of user interaction (varies by browser), in
-  // which case window.open() just returns null/undefined and does nothing —
-  // the printed <a> above is the guaranteed fallback either way.
-  window.open(project.live, "_blank", "noopener");
-
+  wrapper.appendChild(el("div", { class: "cat-spacer" }));
+  if (project.live) {
+    wrapper.appendChild(
+      el("div", { class: "cat-row" }, [
+        el("a", { href: project.live, target: "_blank", rel: "noopener noreferrer", class: "cat-link" }, "→ visit live site"),
+      ])
+    );
+  } else {
+    wrapper.appendChild(
+      el("div", { class: "cat-row" }, [
+        el("span", { class: "cat-label" }, "Status:"),
+        document.createTextNode(project.status || "In development"),
+      ])
+    );
+  }
   return wrapper;
 }
 
@@ -347,7 +361,7 @@ const CommandRegistry = {
 
   cat: {
     usage: "cat <name>",
-    description: "open a project's live site, read a note, or about.txt",
+    description: "view a project, read a note, or about.txt",
     run: async (args) => {
       if (args.length === 0) {
         return "usage: cat <name>\nTry `projects`, `notes`, or `cat about` to get started.";
@@ -356,7 +370,7 @@ const CommandRegistry = {
       if (slug === "about" || slug === "about.txt") return getAboutText();
 
       const project = content.projects.find((p) => p.slug.toLowerCase() === slug);
-      if (project) return buildProjectOpenNode(project);
+      if (project) return buildProjectDetailNode(project);
 
       let notesIndex;
       try {

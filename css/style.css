@@ -385,6 +385,12 @@ noscript {
   margin: 0.2rem 0;
 }
 
+.md-hr {
+  border: none;
+  border-top: 1px solid rgba(77, 163, 255, 0.2);
+  margin: 1rem 0;
+}
+
 .md-pre {
   margin: 0 0 0.85rem;
   padding: 0.6rem 0.8rem;

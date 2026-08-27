@@ -91,6 +91,13 @@ function renderMarkdown(markdown) {
       continue;
     }
 
+    // horizontal rule (---, ***, or ___ alone on a line)
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(line.trim())) {
+      root.appendChild(mdEl("hr", { class: "md-hr" }));
+      i++;
+      continue;
+    }
+
     // heading (## -> h3, so a note's own body headings nest under its h2 title)
     const headingMatch = line.match(MD_HEADING_RE);
     if (headingMatch) {
@@ -126,7 +133,8 @@ function renderMarkdown(markdown) {
       !lines[i].startsWith("```") &&
       !MD_HEADING_RE.test(lines[i]) &&
       !MD_UL_RE.test(lines[i]) &&
-      !MD_OL_RE.test(lines[i])
+      !MD_OL_RE.test(lines[i]) &&
+      !/^(-{3,}|\*{3,}|_{3,})$/.test(lines[i].trim())
     ) {
       paraLines.push(lines[i]);
       i++;

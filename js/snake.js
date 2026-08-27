@@ -171,7 +171,7 @@ function buildSnakeScreen() {
   const recordEl = el(
     "div",
     { class: "snake-record" },
-    "Selman's record: 22 — beat it and let me know, I'll congratulate you :)"
+    "Selman's record: 33 — beat it and I'll buy you a coffee if you're ever in Toronto. Run `contact` to reach me :)"
   );
   status.appendChild(snakeMessageEl);
   status.appendChild(snakeHintEl);

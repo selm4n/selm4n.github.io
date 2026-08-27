@@ -1,3 +1,7 @@
 [
+  { "slug": "developers-survival-guide", "title": "A Developer's Survival Guide: Core Concepts from Code to Cloud", "date": "2026-07-28", "file": "developers-survival-guide.md" },
+  { "slug": "living-in-the-era-of-linus-torvalds", "title": "The Accidental Architect of the Modern World: Living in the Era of Linus Torvalds", "date": "2026-07-27", "file": "living-in-the-era-of-linus-torvalds.md" },
+  { "slug": "the-engine-of-the-north", "title": "The Engine of the North: The Cold Campus That Powers Silicon Valley", "date": "2026-07-26", "file": "the-engine-of-the-north.md" },
+  { "slug": "the-concrete-cloud", "title": "The Concrete Cloud: Inside the Temples of the Internet", "date": "2026-07-25", "file": "the-concrete-cloud.md" },
   { "slug": "field-notes-on-it", "title": "Field Notes on IT", "date": "2026-01-01", "file": "field-notes-on-it.md" }
 ]
